@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the associated manuscript and the archived software release when available."
+title: "Product Inhibition in Template Replication"
+type: software
+authors:
+  - family-names: Matsubara
+    given-names: Yoshiya J.
