@@ -10,7 +10,8 @@
 // Thus const_kr >> const_kf corresponds physically to k_r >> k_f * chi.
 // Build (Linux/macOS with GSL installed):
 //   g++ qsm_pi_N_v7.cpp -O3 -std=c++17 -lgsl -lgslcblas -lm -o qsm_pi_N_v7
-// No Eigen or SFMT dependency is required.
+// No Eigen or SFMT dependency is required. Deterministic solver; no RNG or seed.
+// Usage: ./qsm_pi_N_v7 L kf kr Delta_start (sweep to Delta < 5, step 0.01).
 
 
 #include <iostream>
@@ -20,7 +21,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
-#include <random>
+#include <cstdint>
+#include <ctime>
 #include <vector>
 #include <limits>
 
@@ -30,11 +32,6 @@
 using namespace std;
 
 typedef unsigned long long ULL;
-
-std::mt19937_64 rng;
-std::uniform_real_distribution<double> uniform01(0.0, 1.0);
-
-int seed;
 
 double h;
 
@@ -91,9 +88,6 @@ ULL bitmirror64(ULL n, int l){
     return n >> (64 - l);
 }
 
-inline double urd(){
-    return uniform01(rng);
-}
 
 inline int idx (ULL s) {
     return  s;
@@ -121,20 +115,6 @@ double standard_deviation(double *x, int n, double a){
     return sqrt(sum);
 }
 
-double gauss(){
-    static int sw = 0;
-    static double t,uu;
-    
-    if(sw == 0){
-        sw = 1;
-        t = sqrt(-2 * log(1 - urd()));
-        uu = 2 * M_PI * urd();
-        return t * cos(uu);
-    }else{
-        sw = 0;
-        return t * sin(uu);
-    }
-}
 
 
 inline int overlap (ULL a, ULL b) { // If a == b , then return is max_length
@@ -649,9 +629,13 @@ void set_matrix () {
 }
 
 int main (int argc, char *argv[]) {
+    if (argc != 5) {
+        cerr << "Usage: " << argv[0] << " L kf kr Delta_start" << endl;
+        return 1;
+    }
     double started_time= clock();
     
-    cout << "# seed h maxlength f phi k_f k_b e dil_type pol_type sim_type pri_type maxtime interval init_seq (para_st para_end para_inc)" << endl;
+    cout << "# args: L kf kr Delta_start" << endl;
     cout << "#";
     for(int i=1;i<argc;i++){
         cout << ' ' << argv[i];
@@ -660,7 +644,6 @@ int main (int argc, char *argv[]) {
 
     int i = 1;
     //input of parameters
-    seed = atoi(argv[i++]);
     //h  = atof(argv[i++]);
     
     max_length = atoi(argv[i++]);
@@ -669,7 +652,12 @@ int main (int argc, char *argv[]) {
     const_kr = atof(argv[i++]);
     //const_chi = atof(argv[i++]);
     
-    err_erg = atof(argv[i++]);
+    const double delta_start = atof(argv[i++]);
+    if (!(delta_start >= 0.0 && delta_start < 5.0)) {
+        cerr << "Delta_start must be in [0, 5)." << endl;
+        return 1;
+    }
+    err_erg = delta_start;
     
     const_mrate = 1./(exp(err_erg)+1.);
     
@@ -686,7 +674,6 @@ int main (int argc, char *argv[]) {
 //    }
     
     //initialization
-    rng.seed(static_cast<std::mt19937_64::result_type>(seed));
     
     //const int m = (1<<max_length);
     dim = max_length + 1;
@@ -720,7 +707,7 @@ int main (int argc, char *argv[]) {
 //    }
     
    
-    for(err_erg = 0.; err_erg < 5.; err_erg += 0.01){
+    for(err_erg = delta_start; err_erg < 5.; err_erg += 0.01){
         cerr << "# solving Delta=" << err_erg
              << " mu=" << 1.0/(1.0+std::exp(err_erg)) << endl;
         set_matrix();
