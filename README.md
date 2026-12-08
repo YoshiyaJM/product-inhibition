@@ -6,7 +6,7 @@ C++ simulation and numerical-analysis codes, archived numerical inputs, and Jupy
 
 - `src/`: classical quasispecies model, quasispecies model with product inhibition, explicit polymerization model, ideal proofreading, decoupled-error calculation, and threshold extraction.
 - `data/`: numerical inputs used by the plotting notebooks (including `data/e/` for classical Eigen-model data).
-- `plotting/`: two Jupyter notebooks for main-text and supplementary figures.
+- `plotting/`: Jupyter notebooks for main-text and supplementary figures, plus a sweep-analysis notebook for regenerating the maximum-accuracy summaries.
 
 ## Requirements
 
@@ -35,3 +35,14 @@ jupyter notebook
 
 Run `main_text_figures_clean.ipynb` and `supplemental_figures_S2_S3_S4.ipynb` to reproduce the figures.
 
+## Model I solver and maximum-accuracy summaries
+
+The deterministic Model I solver does not require a random seed. For example, from the repository root:
+
+```sh
+./bin/qsm_pi_N_v7 3 1.0 100.0 0.0
+```
+
+Arguments are `L kf kr Delta_start`; the solver sweeps Delta from the starting value to below 5 in steps of 0.01. The archived `qsmpiL*_K100` files use the four-argument form. Historical `para_*` data were generated separately; see `docs/figure_code_index.md`.
+
+Open `plotting/analyze_testL_K100.ipynb` and run all cells with `XP = 0.5`, then with `XP = 0.9`, to regenerate the two `data/max_accuracy_summary_*.csv` files from the archived forward-continuation sweeps. The notebook also produces exploratory plots, which are not the final manuscript figures.
