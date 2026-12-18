@@ -1,6 +1,6 @@
 # Product Inhibition in Template Replication
 
-C++ simulation and numerical-analysis codes, archived numerical inputs, and Jupyter notebooks accompanying the manuscript **“Lower Error Threshold: Excessive Accuracy Leads to Product Inhibition in Template Replication.”**
+C++ simulation and numerical-analysis codes, archived numerical inputs, and Jupyter notebooks accompanying the manuscript **“Error Catastrophe with Increasing Copying Fidelity.”**
 
 ## Contents
 
