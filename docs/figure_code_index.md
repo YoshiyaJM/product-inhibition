@@ -2,7 +2,7 @@
 
 | Manuscript figure | Plotting cell | Data files | Main generating code |
 | --- | --- | --- | --- |
-| Fig. 2(a) | `main_text_figures_clean.ipynb`: cell 3 | `para_L{3,6,9}_kr_100`, `e/eigenL{3,6,9}` | `qsm_pi_N_v7.cpp` / historical QSM solver (see note), `EigenRun.cpp` |
+| Fig. 2(a) | `main_text_figures_clean.ipynb`: cell 3 | `qsmpiL{3,6,9}_K100`, `e/eigenL{3,6,9}` | `qsm_pi_N_v7.cpp` / historical QSM solver (see note), `EigenRun.cpp` |
 | Fig. 2(b) | Main notebook cell 3 | Theory expressions in notebook | Analytical |
 | Fig. 3(a) | Main notebook cell 4 | `kprL9_*_K100`, `kp_xp_*_L9`, `kpredL9`, `e/eigenL9` | `kpr-pi_N_v11_scaled_damped_newton.cpp`, various historical comparison solvers |
 | Fig. 3(b) | Main notebook cell 4 | `kpinf_thresholds`, `max_accuracy_summary_*.csv` | `kpinf_Ac_thresholds.cpp`; `plotting/analyze_testL_K100.ipynb` (maximum-accuracy CSVs) |

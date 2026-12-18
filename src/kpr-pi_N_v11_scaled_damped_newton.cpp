@@ -25,6 +25,7 @@
 
 
 #include <iostream>
+#include <cstdint>
 //#include <fstream>
 //#include <sstream>
 //#include <string>
