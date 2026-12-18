@@ -10,7 +10,7 @@
 // Thus const_kr >> const_kf corresponds physically to k_r >> k_f * chi.
 // Build (Linux/macOS with GSL installed):
 //   g++ qsm_pi_N_v7.cpp -O3 -std=c++17 -lgsl -lgslcblas -lm -o qsm_pi_N_v7
-// No Eigen or SFMT dependency is required. Deterministic solver; no RNG or seed.
+// Deterministic solver; no RNG or seed.
 // Usage: ./qsm_pi_N_v7 L kf kr Delta_start (sweep to Delta < 5, step 0.01).
 
 
